@@ -1,4 +1,4 @@
-# devsecops-shift-left-pipeline
+# DevSecOps-Shift-Left-Security
 
 A reusable CI security gate for a containerised service plus its Terraform. Every pull request is scanned for leaked secrets, insecure code, insecure infrastructure-as-code, vulnerable dependencies and image CVEs; the build **fails** on policy violations; and only images that pass are SBOM'd and signed.
 
