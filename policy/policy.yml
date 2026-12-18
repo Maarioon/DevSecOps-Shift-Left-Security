@@ -1,0 +1,10 @@
+trivy:
+  fail_on: [CRITICAL, HIGH]
+  ignore_unfixed: true
+checkov:
+  fail_on_any: true
+waivers:
+  - id: CKV_AWS_144
+    reason: "single-region dev workload; replication not required"
+    owner: platform-team
+    expires: 2027-03-31

@@ -1,0 +1,21 @@
+rules:
+  - id: no-shell-true
+    languages: [python]
+    severity: ERROR
+    message: subprocess with shell=True allows command injection; pass an argument list instead.
+    pattern: subprocess.$FUNC(..., shell=True, ...)
+  - id: no-hardcoded-password
+    languages: [python]
+    severity: ERROR
+    message: Hard-coded credential; read it from the environment or Vault.
+    pattern-regex: '(?i)(password|secret|api_key|token)\s*=\s*["''][^"'']{6,}["'']'
+  - id: no-yaml-unsafe-load
+    languages: [python]
+    severity: ERROR
+    message: yaml.load without SafeLoader can execute arbitrary code.
+    pattern: yaml.load($X)
+  - id: no-md5-for-passwords
+    languages: [python]
+    severity: WARNING
+    message: MD5 is not suitable for passwords; use argon2 or bcrypt.
+    pattern: hashlib.md5(...)

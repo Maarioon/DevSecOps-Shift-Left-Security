@@ -1,0 +1,37 @@
+name: sbom-and-sign
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  packages: write
+  id-token: write   # keyless Cosign signing via GitHub OIDC
+
+jobs:
+  sign:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - id: build
+        uses: docker/build-push-action@v6
+        with:
+          context: app
+          push: true
+          tags: ghcr.io/${{ github.repository }}:${{ github.sha }}
+      - uses: anchore/sbom-action@v0
+        with:
+          image: ghcr.io/${{ github.repository }}@${{ steps.build.outputs.digest }}
+          format: spdx-json
+          output-file: app.sbom.json
+      - uses: sigstore/cosign-installer@v3
+      - name: sign image and attach SBOM attestation (no private key involved)
+        run: |
+          img=ghcr.io/${{ github.repository }}@${{ steps.build.outputs.digest }}
+          cosign sign --yes "$img"
+          cosign attest --yes --predicate app.sbom.json --type spdxjson "$img"
