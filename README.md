@@ -1,6 +1,6 @@
 # DevSecOps-Shift-Left-Security
 
-> **New here? Start with the [step-by-step guide](docs/STEP-BY-STEP.md).** It walks through prerequisites, setup, building each component, deploying, verifying, troubleshooting and adapting the project to your own.
+> **New here? Start with the [step-by-step guide](docs/STEP-BY-STEP.md)** and the **[hands-on walkthrough](docs/WALKTHROUGH.md).** The guide walks through prerequisites, setup, building each component, deploying, verifying, troubleshooting and adapting the project to your own.
 
 A reusable CI security gate for a containerised service plus its Terraform. Every pull request is scanned for leaked secrets, insecure code, insecure infrastructure-as-code, vulnerable dependencies and image CVEs; the build **fails** on policy violations; and only images that pass are SBOM'd and signed.
 
